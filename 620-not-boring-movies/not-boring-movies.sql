@@ -1,4 +1,6 @@
-/* Write your PL/SQL query statement below */
-SELECT * FROM Cinema WHERE MOD( id, 2) = 1 AND 
+# Write your MySQL query statement below
+-- select * from cinema where id % 2 != 0 and description != 'boring' order by rating desc
 
-description <> 'boring' ORDER BY rating DESC
+
+
+select * from cinema where id%2 =1 and description != 'boring' order by rating desc
