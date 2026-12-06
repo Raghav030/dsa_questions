@@ -1,6 +1,10 @@
 # Write your MySQL query statement below
-select ko.visited_on, sum(kp.amount) as amount, round(sum(kp.amount)/ 7, 2) as average_amount from (select distinct visited_on from customer) ko join customer kp on (datediff(ko.visited_on, kp.visited_on))<=6 and (datediff(ko.visited_on, kp.visited_on))>=0 and ko.visited_on>= (select min(visited_on)+6 from customer) group by ko.visited_on order by ko.visited_on
+-- select ko.visited_on, sum(kp.amount) as amount, round(sum(kp.amount)/ 7, 2) as average_amount from (select distinct visited_on from customer) ko join customer kp on (datediff(ko.visited_on, kp.visited_on))<=6 and (datediff(ko.visited_on, kp.visited_on))>=0 and ko.visited_on>= (select min(visited_on)+6 from customer) group by ko.visited_on order by ko.visited_on
 
+
+
+
+select distinct visited_on, amount, average_amount from (select visited_on, sum(amount) over (order by visited_on range between  interval 6 day preceding and current row) as amount, round(sum(amount) over (order by visited_on range between interval 6 day preceding and current row)/7, 2) as average_amount from customer) seven_day_preceding_sum where timestampdiff(day, (select min(visited_on) from customer), visited_on ) >=6 order by visited_on
 
 -- customer_id | name         | visited_on   | amount      |
 -- +-------------+--------------+--------------+-------------+
