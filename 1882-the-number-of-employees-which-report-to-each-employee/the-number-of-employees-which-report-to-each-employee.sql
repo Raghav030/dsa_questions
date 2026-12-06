@@ -21,4 +21,8 @@
 --     select employee.employee_id, employee.employee_name, employee.manager_id from manager_hierarchy left join employees on manager_hierarchy.manager_id = employees.employee_id where employee_id is not null
 -- ) select * from manager_hierarchy
 
-select managers.employee_id as employee_id, managers.name as name, count(employees.employee_Id) as reports_count, round(avg(employees.age)) as average_age from employees managers inner join employees employees on managers.employee_id = employees.reports_to group by employee_id, name order by employee_id
+-- select managers.employee_id as employee_id, managers.name as name, count(employees.employee_Id) as reports_count, round(avg(employees.age)) as average_age from employees managers inner join employees employees on managers.employee_id = employees.reports_to group by employee_id, name order by employee_id
+
+
+
+select managers.employee_id, managers.name, round(count(employees.employee_id),0) as reports_count, round(avg(employees.age), 0) as average_age from employees  join employees managers on managers.employee_id = employees.reports_to group by employee_id, name order by employee_id 
